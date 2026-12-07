@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "name": "Low Fade",
+    "capster": "Fahmi",
+    "photo_url": "/images/galeri/low-fade.webp",
+    "description": "Gradasi tipis mulai dari bagian bawah dekat telinga, bagian atas tetap bervolume dan natural."
+  },
+  {
+    "id": 2,
+    "name": "Fade + Garis Desain",
+    "capster": "Pita",
+    "photo_url": "/images/galeri/fade-garis.webp",
+    "description": "Potongan fade rapi dipadukan garis desain artistik di sisi kepala untuk tampilan lebih tegas dan modern."
+  },
+  {
+    "id": 3,
+    "name": "Side Part",
+    "capster": "Kelvin",
+    "photo_url": "/images/galeri/side-part.webp",
+    "description": "Belahan samping klasik yang rapi dan elegan, cocok untuk kuliah, kerja, maupun acara formal."
+  },
+  {
+    "id": 4,
+    "name": "Mid Fade",
+    "capster": "Fahmi",
+    "photo_url": "/images/galeri/mid-fade.webp",
+    "description": "Gradasi mulai dari tengah sisi kepala, memberi kesan segar, bersih, dan seimbang."
+  },
+  {
+    "id": 5,
+    "name": "Line Up",
+    "capster": "Pita",
+    "photo_url": "/images/galeri/line-up.webp",
+    "description": "Garis rambut depan dan pelipis dirapikan tajam simetris untuk mempertegas struktur wajah."
+  },
+  {
+    "id": 6,
+    "name": "Buzz Cut",
+    "capster": "Kelvin",
+    "photo_url": "/images/galeri/buzz-cut.webp",
+    "description": "Potongan cepak merata yang praktis, maskulin, dan menonjolkan garis rahang."
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "name": "cuz-barbershop-ai-face-analyzer",
+  "version": "1.0.0",
+  "description": "Modul AI analisis bentuk wajah dan rekomendasi gaya rambut untuk Cuz Barbershop (Node.js + Gemini API)",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node scripts/test-analyzer.js",
+    "dev": "node --env-file=.env scripts/dev-server.js"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0"
+  }
+}
