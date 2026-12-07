@@ -52,14 +52,48 @@ function buildStyle(hairstyleId, reason) {
   };
 }
 
-function buildPrompt() {
+function normalizeFaceMetrics(faceMetrics) {
+  if (!faceMetrics) return null;
+  let obj = faceMetrics;
+  if (typeof faceMetrics === 'string') {
+    try {
+      obj = JSON.parse(faceMetrics);
+    } catch {
+      return null;
+    }
+  }
+  if (typeof obj !== 'object' || Array.isArray(obj)) return null;
+  if (typeof obj.length_to_width_ratio !== 'number') return null;
+  return {
+    landmark_count: Number(obj.landmark_count) || 478,
+    length_to_width_ratio: Number(obj.length_to_width_ratio),
+    forehead_to_cheekbone_ratio: Number(obj.forehead_to_cheekbone_ratio),
+    jaw_to_cheekbone_ratio: Number(obj.jaw_to_cheekbone_ratio),
+    jaw_to_forehead_ratio: Number(obj.jaw_to_forehead_ratio),
+    jaw_angle_deg: Number(obj.jaw_angle_deg),
+    geometric_hint: String(obj.geometric_hint || ''),
+  };
+}
+
+function buildPrompt(faceMetrics = null) {
   const catalogText = HAIRSTYLES.map(
     (h) => `- id: ${h.id}, name: "${h.name}", desc: "${h.description}"`
   ).join('\n');
 
+  const metricsBlock = faceMetrics
+    ? `\nData Pengukuran Geometri MediaPipe Face Landmarker (${faceMetrics.landmark_count} titik wajah):
+- Rasio Panjang Wajah / Lebar Tulang Pipi: ${faceMetrics.length_to_width_ratio}
+- Rasio Lebar Dahi / Lebar Tulang Pipi: ${faceMetrics.forehead_to_cheekbone_ratio}
+- Rasio Lebar Rahang / Lebar Tulang Pipi: ${faceMetrics.jaw_to_cheekbone_ratio}
+- Rasio Lebar Rahang / Lebar Dahi: ${faceMetrics.jaw_to_forehead_ratio}
+- Sudut Rahang (Gonion Angle): ${faceMetrics.jaw_angle_deg} derajat
+- Indikasi Geometri Awal: ${faceMetrics.geometric_hint}
+Gunakan angka pengukuran MediaPipe di atas sebagai referensi matematis utama lalu padukan dengan pengamatan visual garis rambut, pipi, dan dagu pada foto.\n`
+    : '';
+
   return `Kamu adalah konsultan barber profesional di Cuz Barbershop.
 Analisis foto yang diberikan secara objektif untuk menentukan bentuk wajah pelanggan dan rekomendasikan 3 gaya rambut terbaik HANYA dari katalog resmi di bawah ini.
-
+${metricsBlock}
 Aturan validasi foto:
 1. Jika foto TIDAK berisi wajah manusia yang jelas (benda, hewan, terlalu gelap/blur, wajah tertutup penuh, atau lebih dari 1 wajah), set "valid_face": false dan isi "error_message" dalam bahasa Indonesia yang sopan.
 2. Jika wajah jelas, amati dulu proporsi anatomi wajah di "facial_observations" (perbandingan panjang vs lebar wajah, lebar dahi vs tulang pipi vs rahang, serta ketegasan sudut rahang & dagu). JANGAN langsung menebak "Oval" sebagai jawaban aman! Gunakan kriteria berikut:
@@ -133,6 +167,7 @@ export async function analyzeFace({
   imageBuffer,
   mimeType,
   sampleId,
+  faceMetrics,
   apiKey = process.env.GEMINI_API_KEY,
   model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
   includeDebug = false,
@@ -158,6 +193,7 @@ export async function analyzeFace({
     throw new Error('GEMINI_API_KEY belum diatur di environment variable.');
   }
 
+  const normalizedMetrics = normalizeFaceMetrics(faceMetrics);
   const startedAt = Date.now();
   const ai = new GoogleGenAI({ apiKey });
   const response = await generateWithRetry(ai, {
@@ -169,7 +205,7 @@ export async function analyzeFace({
           data: imageBuffer.toString('base64'),
         },
       },
-      buildPrompt(),
+      buildPrompt(normalizedMetrics),
     ],
     config: {
       responseMimeType: 'application/json',
@@ -209,11 +245,12 @@ export async function analyzeFace({
 
   if (includeDebug) {
     result._debug = {
-      source: 'gemini-api-live',
+      source: normalizedMetrics ? 'hybrid-mediapipe-gemini' : 'gemini-api-live',
       model,
       latency_ms: Date.now() - startedAt,
       timestamp: new Date().toISOString(),
       facial_observations: parsed.facial_observations || '',
+      mediapipe_metrics: normalizedMetrics,
     };
   }
 

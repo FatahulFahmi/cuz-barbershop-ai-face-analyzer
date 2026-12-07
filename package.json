@@ -1,9 +1,13 @@
 {
   "name": "cuz-barbershop-ai-face-analyzer",
-  "version": "1.0.0",
-  "description": "Modul AI analisis bentuk wajah dan rekomendasi gaya rambut untuk Cuz Barbershop (Node.js + Gemini API)",
+  "version": "1.1.0",
+  "description": "Modul Hybrid AI (MediaPipe 478 Face Landmarker + Gemini API) analisis bentuk wajah & rekomendasi gaya rambut Cuz Barbershop",
   "type": "module",
   "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./browser": "./src/browser/mediapipeValidator.js"
+  },
   "scripts": {
     "test": "node scripts/test-analyzer.js",
     "dev": "node --env-file=.env scripts/dev-server.js"
