@@ -6,7 +6,7 @@ Kontrak input dan output modul ini sudah disesuaikan 100% dengan frontend [cuz-b
 
 ---
 
-## Arsitektur Hybrid AI (Opsi C)
+## Arsitektur Hybrid AI
 
 1. **Tahap 1 — Browser Quality Gate & Geometric Extractor (`src/browser/mediapipeValidator.js`):**
    - Menggunakan **Google MediaPipe Face Landmarker** (478 titik koordinat wajah) langsung di browser secara *real-time* dan **100% gratis**.
@@ -86,7 +86,7 @@ app.post('/api/recommendations', upload.single('photo'), async (req, res) => {
 
 ---
 
-## Kontrak Output JSON (Sesuai Frontend)
+## Output JSON Sesuai Frontend
 
 ```json
 {
