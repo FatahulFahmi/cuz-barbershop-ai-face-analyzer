@@ -29,10 +29,37 @@ export const LANDMARK_INDICES = {
 
 let landmarkerImagePromise = null;
 let landmarkerVideoPromise = null;
+let lastVideoTimestamp = 0;
+
+function isHarmlessWasmInfo(msg) {
+  return (
+    typeof msg === 'string' &&
+    (msg.startsWith('INFO:') ||
+      msg.startsWith('I0000 ') ||
+      msg.startsWith('W0000 ') ||
+      msg.includes('XNNPACK delegate') ||
+      msg.includes('GL version:'))
+  );
+}
+
+async function withCleanWasmConsole(fn) {
+  const origError = console.error;
+  console.error = (...args) => {
+    if (isHarmlessWasmInfo(args[0])) {
+      console.info(...args);
+      return;
+    }
+    origError.apply(console, args);
+  };
+  try {
+    return await fn();
+  } finally {
+    console.error = origError;
+  }
+}
 
 async function loadVisionModule(cdnUrl = DEFAULT_VISION_CDN) {
-  // Menggunakan dynamic import CDN agar bisa jalan di browser murni maupun bundler
-  return import(/* webpackIgnore: true */ `${cdnUrl}/vision_bundle.mjs`);
+  return new Function('u', 'return import(u)')(`${cdnUrl}/vision_bundle.mjs`);
 }
 
 /**
@@ -61,16 +88,18 @@ export async function getFaceLandmarker(runningMode = 'IMAGE') {
 
 async function createLandmarker(runningMode) {
   const { FaceLandmarker, FilesetResolver } = await loadVisionModule();
-  const vision = await FilesetResolver.forVisionTasks(DEFAULT_WASM_ROOT);
-  return FaceLandmarker.createFromOptions(vision, {
-    baseOptions: {
-      modelAssetPath: DEFAULT_MODEL_URL,
-      delegate: 'GPU',
-    },
-    runningMode,
-    numFaces: 2, // Set 2 agar kita bisa mendeteksi jika ada >1 orang di dalam frame
-    outputFaceBlendshapes: false,
-    outputFacialTransformationMatrixes: false,
+  return withCleanWasmConsole(async () => {
+    const vision = await FilesetResolver.forVisionTasks(DEFAULT_WASM_ROOT);
+    return FaceLandmarker.createFromOptions(vision, {
+      baseOptions: {
+        modelAssetPath: DEFAULT_MODEL_URL,
+        delegate: 'GPU',
+      },
+      runningMode,
+      numFaces: 2, // Set 2 agar kita bisa mendeteksi jika ada >1 orang di dalam frame
+      outputFaceBlendshapes: false,
+      outputFacialTransformationMatrixes: false,
+    });
   });
 }
 
@@ -289,7 +318,7 @@ export async function validateImageBlob(blob) {
   const bitmap = await createImageBitmap(blob);
   try {
     const landmarker = await getFaceLandmarker('IMAGE');
-    const res = landmarker.detect(bitmap);
+    const res = await withCleanWasmConsole(() => landmarker.detect(bitmap));
     return evaluateLandmarks(res.faceLandmarks, bitmap.width, bitmap.height);
   } finally {
     bitmap.close();
@@ -300,10 +329,12 @@ export async function validateImageBlob(blob) {
  * Validasi frame live kamera (<video>) pada timestamp tertentu.
  */
 export async function validateVideoFrame(videoEl, timestampMs = performance.now()) {
-  if (!videoEl || !videoEl.videoWidth) {
+  if (!videoEl || videoEl.readyState < 2 || !videoEl.videoWidth || !videoEl.videoHeight) {
     return { valid: false, code: 'NO_VIDEO', message: 'Kamera belum siap.', faceCount: 0, metrics: null };
   }
   const landmarker = await getFaceLandmarker('VIDEO');
-  const res = landmarker.detectForVideo(videoEl, timestampMs);
+  const safeTimestamp = Math.max(Math.floor(timestampMs), lastVideoTimestamp + 1);
+  lastVideoTimestamp = safeTimestamp;
+  const res = await withCleanWasmConsole(() => landmarker.detectForVideo(videoEl, safeTimestamp));
   return evaluateLandmarks(res.faceLandmarks, videoEl.videoWidth, videoEl.videoHeight);
 }
