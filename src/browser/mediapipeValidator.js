@@ -35,9 +35,9 @@ function isHarmlessWasmInfo(msg) {
   return (
     typeof msg === 'string' &&
     (msg.startsWith('INFO:') ||
-      msg.startsWith('I0000 ') ||
-      msg.startsWith('W0000 ') ||
+      /^[IW]\d{4}\s/.test(msg) ||
       msg.includes('XNNPACK delegate') ||
+      msg.includes('NORM_RECT without IMAGE_DIMENSIONS') ||
       msg.includes('GL version:'))
   );
 }
@@ -171,9 +171,9 @@ export function evaluateLandmarks(faceLandmarksList, width, height) {
   };
 
   // Cek batas tepi frame (apakah dagu/dahi/pipi terpotong)
-  const marginX = width * 0.03;
-  const marginY = height * 0.03;
-  const keyPoints = [p.foreheadTop, p.chinBottom, p.leftCheekbone, p.rightCheekbone];
+  const marginX = width * 0.015;
+  const marginY = height * 0.015;
+  const keyPoints = [p.noseTip, p.leftEyeOuter, p.rightEyeOuter, p.chinBottom];
   const isClipped = keyPoints.some(
     (pt) => pt.x < marginX || pt.x > width - marginX || pt.y < marginY || pt.y > height - marginY
   );

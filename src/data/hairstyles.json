@@ -4,41 +4,79 @@
     "name": "Low Fade",
     "capster": "Fahmi",
     "photo_url": "/images/galeri/low-fade.webp",
-    "description": "Gradasi tipis mulai dari bagian bawah dekat telinga, bagian atas tetap bervolume dan natural."
+    "description": "Gradasi tipis mulai dari bagian bawah dekat telinga, bagian atas tetap bervolume dan natural.",
+    "edit_prompt": "Change ONLY the person's hair into a clean men's Low Fade barbershop haircut: subtle skin-to-short taper starting low right above the ears and neckline, keeping natural medium-length textured hair with volume on top. Keep the exact same face, facial features, skin tone, expression, clothes, and background completely unchanged."
   },
   {
     "id": 2,
     "name": "Fade + Garis Desain",
     "capster": "Pita",
     "photo_url": "/images/galeri/fade-garis.webp",
-    "description": "Potongan fade rapi dipadukan garis desain artistik di sisi kepala untuk tampilan lebih tegas dan modern."
+    "description": "Potongan fade rapi dipadukan garis desain artistik di sisi kepala untuk tampilan lebih tegas dan modern.",
+    "edit_prompt": "Change ONLY the person's hair into a sharp men's Fade haircut with a clean shaved razor design line (hair tattoo stripe) on the side temple, neat short textured top. Keep the exact same face, facial features, skin tone, expression, clothes, and background completely unchanged."
   },
   {
     "id": 3,
     "name": "Side Part",
     "capster": "Kelvin",
     "photo_url": "/images/galeri/side-part.webp",
-    "description": "Belahan samping klasik yang rapi dan elegan, cocok untuk kuliah, kerja, maupun acara formal."
+    "description": "Belahan samping klasik yang rapi dan elegan, cocok untuk kuliah, kerja, maupun acara formal.",
+    "edit_prompt": "Change ONLY the person's hair into a classic neat men's Side Part barbershop haircut: clean defined side parting, combed neatly to one side with tidy tapered sides. Keep the exact same face, facial features, skin tone, expression, clothes, and background completely unchanged."
   },
   {
     "id": 4,
     "name": "Mid Fade",
     "capster": "Fahmi",
     "photo_url": "/images/galeri/mid-fade.webp",
-    "description": "Gradasi mulai dari tengah sisi kepala, memberi kesan segar, bersih, dan seimbang."
+    "description": "Gradasi mulai dari tengah sisi kepala, memberi kesan segar, bersih, dan seimbang.",
+    "edit_prompt": "Change ONLY the person's hair into a crisp men's Mid Fade barbershop haircut: clean fade transition starting midway up the sides of the head, neat styled medium-short top. Keep the exact same face, facial features, skin tone, expression, clothes, and background completely unchanged."
   },
   {
     "id": 5,
     "name": "Line Up",
     "capster": "Pita",
     "photo_url": "/images/galeri/line-up.webp",
-    "description": "Garis rambut depan dan pelipis dirapikan tajam simetris untuk mempertegas struktur wajah."
+    "description": "Garis rambut depan dan pelipis dirapikan tajam simetris untuk mempertegas struktur wajah.",
+    "edit_prompt": "Change ONLY the person's hair into a sharp men's Line Up (Edge Up) haircut: short even haircut with ultra-crisp straight geometric hairline edges along the forehead and temples, clean fade on the sides. Keep the exact same face, facial features, skin tone, expression, clothes, and background completely unchanged."
   },
   {
     "id": 6,
     "name": "Buzz Cut",
     "capster": "Kelvin",
     "photo_url": "/images/galeri/buzz-cut.webp",
-    "description": "Potongan cepak merata yang praktis, maskulin, dan menonjolkan garis rahang."
+    "description": "Potongan cepak merata yang praktis, maskulin, dan menonjolkan garis rahang.",
+    "edit_prompt": "Change ONLY the person's hair into a clean masculine men's Buzz Cut with neat faded sides: very short uniform clipper-cropped hair close to the scalp. Keep the exact same face, facial features, skin tone, expression, clothes, and background completely unchanged."
+  },
+  {
+    "id": 7,
+    "name": "Comma Hair",
+    "capster": "Kelvin",
+    "photo_url": "",
+    "description": "Poni depan melengkung halus membentuk koma ala Korea dengan volume natural, memberi kesan modern dan proporsional.",
+    "edit_prompt": "Change ONLY the person's hair into a trendy Korean men's Comma Hair haircut: medium-length dark hair parted off-center with the front bangs curving inward softly like a comma shape on the forehead, clean neat sides. Keep the exact same face, facial features, skin tone, expression, clothes, and background completely unchanged."
+  },
+  {
+    "id": 8,
+    "name": "Textured Crop",
+    "capster": "Fahmi",
+    "photo_url": "",
+    "description": "Rambut atas bertekstur acak rapi dengan poni pendek di depan dan sisi samping tipis bersih, mudah ditata setiap hari.",
+    "edit_prompt": "Change ONLY the person's hair into a modern men's Textured French Crop haircut: choppy layered textured hair on top brushed forward with a short neat blunt fringe on the upper forehead and clean faded sides. Keep the exact same face, facial features, skin tone, expression, clothes, and background completely unchanged."
+  },
+  {
+    "id": 9,
+    "name": "Two Block",
+    "capster": "Pita",
+    "photo_url": "",
+    "description": "Sisi samping dan belakang dipotong tipis rapi sementara bagian atas dibiarkan jatuh natural bervolume, cocok untuk rambut lurus maupun bergelombang.",
+    "edit_prompt": "Change ONLY the person's hair into a clean Asian men's Two Block haircut: sides and lower back clipped short and tidy while the top crown hair remains fuller, soft, and naturally layered over the sides with light airy bangs. Keep the exact same face, facial features, skin tone, expression, clothes, and background completely unchanged."
+  },
+  {
+    "id": 10,
+    "name": "Pompadour",
+    "capster": "Kelvin",
+    "photo_url": "",
+    "description": "Rambut bagian depan disisir naik bervolume ke belakang dengan samping tipis rapi, memberi kesan berwibawa dan menambah proporsi tinggi wajah.",
+    "edit_prompt": "Change ONLY the person's hair into a sleek modern men's Pompadour barbershop haircut: front hair swept upward and backward with rich volume and height, paired with clean tapered fade sides. Keep the exact same face, facial features, skin tone, expression, clothes, and background completely unchanged."
   }
 ]

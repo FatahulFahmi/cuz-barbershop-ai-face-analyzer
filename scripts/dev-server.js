@@ -1,7 +1,7 @@
 import http from 'node:http';
 import { readFileSync } from 'node:fs';
 import { Readable } from 'node:stream';
-import { analyzeFace, InvalidFaceError } from '../src/index.js';
+import { analyzeFace, generateHairPreview, InvalidFaceError } from '../src/index.js';
 
 const PORT = Number(process.env.PORT || 4000);
 const MEDIAPIPE_SCRIPT_PATH = new URL('../src/browser/mediapipeValidator.js', import.meta.url);
@@ -499,6 +499,46 @@ const server = http.createServer(async (req, res) => {
       }
       console.error('[500 Error]', err);
       return sendJson(res, 500, { error: err.message || 'Terjadi kesalahan server AI.' });
+    }
+  }
+
+  if (req.method === 'POST' && url.pathname === '/api/hair-preview') {
+    try {
+      const formData = await new Response(Readable.toWeb(req), {
+        headers: req.headers,
+      }).formData();
+      const hairstyleId = formData.get('hairstyle_id');
+      const styleName = formData.get('style_name');
+      const photo = formData.get('photo');
+
+      let imageBuffer;
+      let mimeType;
+      if (photo && typeof photo.arrayBuffer === 'function') {
+        imageBuffer = Buffer.from(await photo.arrayBuffer());
+        mimeType = photo.type;
+      }
+
+      console.log(
+        `[POST /api/hair-preview] style="${styleName || hairstyleId}" photo=${imageBuffer ? `${imageBuffer.length} bytes (${mimeType})` : '-'}`
+      );
+
+      const preview = await generateHairPreview({
+        imageBuffer,
+        mimeType,
+        hairstyleId,
+        styleName,
+      });
+
+      console.log(
+        `[200 HairPreview OK] space=${preview.model_space} token=${preview.token_used} (pool=${preview.token_pool_size}) style="${preview.style_name}" (${preview.latency_ms} ms)`
+      );
+      return sendJson(res, 200, preview);
+    } catch (err) {
+      if (err instanceof InvalidFaceError) {
+        return sendJson(res, err.status, { error: err.message });
+      }
+      console.error('[500 HairPreview Error]', err.message);
+      return sendJson(res, 500, { error: err.message || 'Gagal membuat simulasi rambut AI.' });
     }
   }
 
